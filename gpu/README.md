@@ -45,7 +45,8 @@ Work on them there; `scripts/gpu-sources.sh save` writes the changes back to
 
 ## Requirements
 
-Besides what the top-level README lists:
+Besides the device and build requirements ([README.md](../README.md),
+[docs/building.md](../docs/building.md)):
 
 - a device whose Vulkan driver metal2vulkan's runtime accepts (it checks a floor of
   features as it starts). Tested on one phone: Adreno 840 (Qualcomm's driver, Vulkan
@@ -198,8 +199,9 @@ one per line, which replaces the host's `-v` for that boot.
   `host.log`. `-USR2`: every thread's frames; one at a time (sampled every 130 ms, it
   ended the host once). The app's host: `adb shell run-as dev.idroid.panel sh -c 'kill
   -USR1 $(pidof libgpuhost.so)'`, into `files/gpu-host.log`.
-- `adb shell kill -30 PID`: a guest process's threads, into `boot.log` (the top-level
-  README); the app's, as the app's user, into `files/ikernel.log`.
+- `adb shell kill -30 PID`: a guest process's threads, into `boot.log`
+  ([docs/development.md](../docs/development.md)); the app's, as the app's user, into
+  `files/ikernel.log`.
 - `HOST_ENV='REIMS_VGPU_LOG=warn,reims_vgpu::trip=debug'`: the library's own times for
   each stage of a command buffer (it costs frame rate).
 - `ikernel --log frames`: besides the swaps, the calls made to the host a second, with
@@ -238,8 +240,10 @@ the full root-cause breakdown, standalone Vulkan reproducer table, compatibility
 invariants, and performance analysis.
 
 Settings on the Xiaomi 14 can still show black corners with these in-place fixes.
-On the subpass path, `[[color(n)]]` reads use a synchronized shadow copy when the
-attachment supports it.
+On devices without rasterization ordering, eligible single-sample triangle-list
+draws that use `[[color(n)]]` are issued one triangle at a time. A triangle can
+read the synchronized shadow copy when the attachment supports it, including the
+writes from earlier triangles. Devices with rasterization ordering read in place.
 
 ## What does not work yet
 
