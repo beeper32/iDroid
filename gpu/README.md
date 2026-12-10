@@ -241,9 +241,10 @@ invariants, and performance analysis.
 
 Settings on the Xiaomi 14 can still show black corners with these in-place fixes.
 On devices without rasterization ordering, eligible single-sample triangle-list
-draws that use `[[color(n)]]` are issued one triangle at a time. A triangle can
-read the synchronized shadow copy when the attachment supports it, including the
-writes from earlier triangles. Devices with rasterization ordering read in place.
+draws that use `[[color(n)]]` restart the render pass once before the first
+triangle. An in-pass barrier lets in-place reads see earlier triangles' writes.
+The workaround skips draws with visibility results and
+non-indexed draws whose vertex shader reads draw bases.
 
 ## What does not work yet
 
