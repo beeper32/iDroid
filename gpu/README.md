@@ -251,7 +251,6 @@ See [docs/gpu/in-place-attachment-reads.md](../docs/gpu/in-place-attachment-read
 the full root-cause breakdown, standalone Vulkan reproducer table, compatibility
 invariants, and performance analysis.
 
-Settings on the Xiaomi 14 can still show black corners with these in-place fixes.
 On devices without rasterization ordering, eligible single-sample triangle-list
 draws that use `[[color(n)]]` restart the render pass once before the first
 triangle. An in-pass barrier lets in-place reads see earlier triangles' writes.
